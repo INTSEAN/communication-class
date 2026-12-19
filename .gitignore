@@ -1,0 +1,3 @@
+data/raw/*.tsv*
+data/clean/*.parquet
+.ipynb_checkpoints/
