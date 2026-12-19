@@ -34,17 +34,17 @@ The baseline logistic regression achieved 95.75% accuracy while catching just 0.
 
 Release year and runtime appear prominently in both tree models. Genre also matters, with documentary standing out in the rating analysis and action in the popularity analysis. The models explained more of the variation in log votes than in ratings.
 
-| Question | Model | Slides | Saved notebook run |
-| --- | --- | ---: | ---: |
-| How highly do viewers rate the film? | Linear regression, R² | 0.14 | 0.14 |
-| | Tuned XGBoost, R² | 0.22 | 0.2220 |
-| How many votes does it attract? | Linear regression, R² | 0.19 | 0.19 |
-| | Tuned XGBoost, R² | 0.32 | 0.3931 |
-| Which of three performance tiers fits? | Random forest, accuracy | 47.9% | 47.87% |
-| | XGBoost, accuracy | 49.0% | 51.70% |
-| | Voting ensemble, accuracy | 49.7% | 49.43% |
+| Question | Model | Saved notebook run |
+| --- | --- | ---: |
+| How highly do viewers rate the film? | Linear regression, R² | 0.14 |
+| | Tuned XGBoost, R² | 0.2220 |
+| How many votes does it attract? | Linear regression, R² | 0.19 |
+| | Tuned XGBoost, R² | 0.3931 |
+| Which of three performance tiers fits? | Random forest, accuracy | 47.87% |
+| | XGBoost, accuracy | 51.70% |
+| | Voting ensemble, accuracy | 49.43% |
 
-The notebook was rerun after the presentation. The tier analysis averages rescaled ratings and log votes and divides observed scores into thirds. The ensemble used a smaller sample with 16,000 test cases, compared with 59,534 for XGBoost. Those runs cannot establish which model wins on the same films.
+The tier analysis averages rescaled ratings and log votes and divides observed scores into thirds. The ensemble used a smaller sample with 16,000 test cases, compared with 59,534 for XGBoost. Those runs cannot establish which model wins on the same films.
 
 ### What can we infer about timing and careers?
 
