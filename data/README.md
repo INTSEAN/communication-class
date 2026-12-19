@@ -4,7 +4,7 @@ The project snapshot, `clean/imdb_movie_master_polars.parquet`, contains **427,3
 
 ## Raw inputs
 
-Download the five files below into `data/raw/` with their original names. Leave them compressed. IMDb refreshes the files daily, so a new download can change counts and thresholds. The original download date is unknown.
+Create `data/raw/` in the project root. Download the five files below from the [official IMDb directory](https://datasets.imdbws.com/) into `data/raw/` with their original names. Leave them compressed. IMDb refreshes the files daily, so a new download can change counts and thresholds. The original download date is unknown.
 
 | Source file | What a row describes | Fields used |
 | --- | --- | --- |

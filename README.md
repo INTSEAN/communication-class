@@ -6,6 +6,18 @@ A film with a devoted audience can earn an impressive IMDb rating from a few doz
 
 [Read the notebook](data_analysis/Movie_Analysis.ipynb) · [View the presentation](presentations/Decoding_Movie_Success.pdf) · [Explore the data guide](data/README.md)
 
+## Data sources
+
+IMDb publishes the [dataset descriptions and column definitions](https://data.imdb.com/non-commercial-datasets/) and the [daily download directory](https://datasets.imdbws.com/). The five inputs are listed below.
+
+- [title.basics.tsv.gz](https://datasets.imdbws.com/title.basics.tsv.gz) — title type, release year, runtime and genres
+- [title.ratings.tsv.gz](https://datasets.imdbws.com/title.ratings.tsv.gz) — user ratings and vote counts
+- [title.crew.tsv.gz](https://datasets.imdbws.com/title.crew.tsv.gz) — director and writer IDs
+- [title.principals.tsv.gz](https://datasets.imdbws.com/title.principals.tsv.gz) — billing order and cast roles
+- [name.basics.tsv.gz](https://datasets.imdbws.com/name.basics.tsv.gz) — names and birth years
+
+The [data guide](data/README.md) explains how the five tables become one row per movie. The repository links to the source files and includes the cleaning code. IMDb refreshes the downloads daily, so a fresh run may produce different counts from the class snapshot.
+
 ## What counts as a hit?
 
 We use IMDb user ratings to measure how much voters liked a film and vote counts to measure participation. A hit reaches the 75th percentile on **both** measures. In this snapshot that means a rating of at least **7.0** and at least **410 votes**. The notebook uses the natural logarithm of one plus the vote count, so the second cutoff appears as 6.02.
@@ -41,7 +53,7 @@ The notebook compares success scores across release years, genres, directors and
 ## Reproduce the analysis
 
 1. Install Python 3.11 or 3.12 and run `python -m pip install -r requirements.txt` from the project root.
-2. Place the original Parquet snapshot in `data/clean/` or follow the [raw data instructions](data/README.md) to rebuild it.
+2. Create `data/raw/` and download the five files above into it. Leave them compressed. If you have the class snapshot, place `imdb_movie_master_polars.parquet` in `data/clean/` to skip the downloads.
 3. Run `jupyter lab`, open [Movie_Analysis.ipynb](data_analysis/Movie_Analysis.ipynb) in `data_analysis/` and run the cells in order. The setup detects the snapshot and skips the raw joins when it exists. In Google Colab, upload the Parquet file to the runtime's Files panel first.
 4. Read the exploratory plots and baseline results before running the longer model searches. CPU is the default. Set `DEVICE = "cuda"` in setup for a compatible GPU.
 
